@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>WorkLink SA Prototype</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1220;font-family:Arial,sans-serif;color:#172033}
+.phone{max-width:430px;min-height:100vh;margin:auto;background:#f7f9fc;position:relative;padding-bottom:78px}
+.top{background:#0b1220;color:white;padding:20px 18px 18px;border-radius:0 0 22px 22px}
+.brand{font-size:24px;font-weight:800}.tag{font-size:12px;color:#9fe8bb;margin-top:4px}
+.content{padding:18px}.card{background:white;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px #0000000d}
+h1{font-size:25px;margin:6px 0 8px}h2{font-size:19px;margin:0 0 12px}p{color:#667085;line-height:1.45;font-size:14px}
+.search{background:white;border:1px solid #e5e7eb;border-radius:14px;padding:13px;margin-top:16px;width:100%;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick{padding:15px;border-radius:15px;background:white;border:1px solid #eef0f4;text-align:left;font-weight:700;cursor:pointer}
+.icon{font-size:23px;display:block;margin-bottom:8px}.job{border:1px solid #edf0f4;border-radius:14px;padding:14px;margin:10px 0}.job h3{margin:0 0 5px;font-size:16px}.muted{font-size:12px;color:#667085}.match{float:right;color:#07883d;font-weight:800;font-size:12px}
+button{border:0;border-radius:12px;padding:13px 16px;font-weight:800;cursor:pointer}.primary{background:#155eef;color:white;width:100%}.secondary{background:white;color:#155eef;border:1px solid #155eef;width:100%}
+.pill{display:inline-block;padding:7px 10px;background:#edf8f1;color:#087443;border-radius:99px;font-size:11px;font-weight:700;margin:3px}
+.progress{height:8px;background:#e9edf3;border-radius:99px;overflow:hidden}.bar{height:100%;width:72%;background:#155eef}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.listrow{padding:13px 0;border-bottom:1px solid #edf0f4}.listrow:last-child{border:0}
+input,textarea,select{width:100%;padding:13px;border:1px solid #dfe3ea;border-radius:12px;margin:6px 0 12px;font-size:14px;background:white}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:430px;width:100%;height:70px;background:white;border-top:1px solid #e8ebf0;display:flex;justify-content:space-around;align-items:center;z-index:10}.nav{font-size:11px;color:#667085;text-align:center;cursor:pointer}.nav b{display:block;font-size:20px;margin-bottom:3px}.nav.active{color:#155eef;font-weight:800}
+.screen{display:none}.screen.active{display:block}.back{background:none;padding:0;color:#155eef;margin-bottom:14px}.score{font-size:34px;font-weight:900;color:#087443}
+.badge{font-size:11px;background:#eef4ff;color:#155eef;padding:5px 8px;border-radius:8px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <div class="brand">WorkLink SA 🇿🇦</div>
+    <div class="tag">Find the job. Build the skills. Get hired.</div>
+  </div>
+
+  <main class="content">
+    <section id="home" class="screen active">
+      <h1>Hi, Wandile 👋</h1><p>Let's find your next opportunity.</p>
+      <input class="search" placeholder="🔎 Search jobs, skills or companies" oninput="searchJobs(this.value)">
+      <div class="grid" style="margin-top:14px">
+        <button class="quick" onclick="show('jobs')"><span class="icon">🔎</span>Find Jobs</button>
+        <button class="quick" onclick="show('cv')"><span class="icon">📄</span>CV Builder</button>
+        <button class="quick" onclick="show('skills')"><span class="icon">🎓</span>Skills & Courses</button>
+        <button class="quick" onclick="show('interview')"><span class="icon">🎤</span>Interview AI</button>
+      </div>
+      <div class="card" style="margin-top:16px"><div class="row"><h2>Your Job Matches</h2><span class="badge">AI MATCH</span></div>
+        <div class="job" onclick="showJob('Truck Driver (Code 14)','ABC Logistics','Gauteng','R12 000 – R18 000','94%')"><span class="match">94% match</span><h3>Truck Driver (Code 14)</h3><div class="muted">ABC Logistics • Gauteng</div></div>
+        <div class="job" onclick="showJob('Warehouse Assistant','Massmart','KwaZulu-Natal','R7 500 – R10 000','88%')"><span class="match">88% match</span><h3>Warehouse Assistant</h3><div class="muted">Massmart • KwaZulu-Natal</div></div>
+        <div class="job" onclick="showJob('Production Worker','Tiger Brands','Western Cape','R8 000 – R12 000','76%')"><span class="match">76% match</span><h3>Production Worker</h3><div class="muted">Tiger Brands • Western Cape</div></div>
+      </div>
+    </section>
+
+    <section id="jobs" class="screen">
+      <h1>Find Jobs</h1><input class="search" id="jobSearch" placeholder="🔎 Job title or company" oninput="searchJobs(this.value)">
+      <div id="jobList">
+        <div class="job" onclick="showJob('Truck Driver (Code 14)','ABC Logistics','Gauteng','R12 000 – R18 000','94%')"><span class="match">94%</span><h3>Truck Driver (Code 14)</h3><div class="muted">ABC Logistics • Gauteng • Full-time</div><p>Heavy vehicle driver opportunity with route and safety responsibilities.</p></div>
+        <div class="job" onclick="showJob('Warehouse Assistant','Massmart','KwaZulu-Natal','R7 500 – R10 000','88%')"><span class="match">88%</span><h3>Warehouse Assistant</h3><div class="muted">Massmart • KwaZulu-Natal • Full-time</div><p>Stock handling, picking and dispatch support.</p></div>
+        <div class="job" onclick="showJob('Production Worker','Tiger Brands','Western Cape','R8 000 – R12 000','76%')"><span class="match">76%</span><h3>Production Worker</h3><div class="muted">Tiger Brands • Western Cape • Full-time</div><p>Factory production and quality-control support.</p></div>
+      </div>
+    </section>
+
+    <section id="details" class="screen">
+      <button class="back" onclick="show('jobs')">← Back to jobs</button>
+      <div class="card"><span class="badge" id="detailMatch"></span><h1 id="detailTitle"></h1><div class="muted" id="detailCompany"></div><h2 style="margin-top:18px" id="detailSalary"></h2><p id="detailLocation"></p>
+      <h2>Job description</h2><p>We are looking for a reliable candidate to join our team. The role includes following workplace procedures, meeting performance targets and maintaining safety standards.</p>
+      <h2>Requirements</h2><span class="pill">Relevant experience</span><span class="pill">Safety awareness</span><span class="pill">Reliable</span><span class="pill">Valid documents</span>
+      <button class="primary" style="margin-top:18px" onclick="applyJob()">Apply Now</button></div>
+    </section>
+
+    <section id="cv" class="screen">
+      <h1>CV Builder</h1><p>Build a professional CV in a few minutes.</p>
+      <div class="card"><label>Full name</label><input id="cvName" placeholder="Your full name"><label>Target job</label><input id="cvRole" placeholder="e.g. Truck Driver"><label>Experience</label><textarea id="cvExp" rows="4" placeholder="Tell us about your work experience"></textarea><label>Skills</label><input id="cvSkills" placeholder="e.g. Driving, safety, stock control"><button class="primary" onclick="buildCV()">Create My CV</button></div>
+      <div id="cvResult"></div>
+    </section>
+
+    <section id="applications" class="screen">
+      <h1>My Applications</h1><div class="card"><div class="listrow"><b>ABC Logistics</b><span class="badge">Interview</span><div class="muted">Truck Driver • Applied today</div></div><div class="listrow"><b>Massmart</b><span class="badge">Applied</span><div class="muted">Warehouse Assistant • Applied 10 May</div></div><div class="listrow"><b>Tiger Brands</b><span style="color:#c2410c;font-size:11px;font-weight:800">Rejected</span><div class="muted">Production Worker • Applied 05 May</div></div></div></section>
+
+    <section id="skills" class="screen">
+      <h1>Skills & Courses</h1><p>Skills that can improve your job opportunities.</p>
+      <div class="card"><h2>Recommended for you</h2><div class="listrow"><b>Dangerous Goods Training</b><div class="muted">Transport & logistics • Certificate</div></div><div class="listrow"><b>First Aid</b><div class="muted">Workplace safety • Short course</div></div><div class="listrow"><b>Forklift Operator</b><div class="muted">Warehousing • Practical training</div></div><button class="secondary" onclick="alert('Course marketplace coming in the next version.')">Explore Courses</button></div>
+    </section>
+
+    <section id="interview" class="screen">
+      <h1>AI Interview Practice</h1><p>Practice before the real interview.</p>
+      <div class="card"><label>Choose a role</label><select id="role"><option>Truck Driver</option><option>Warehouse Assistant</option><option>Production Worker</option><option>General Worker</option></select><h2>Question 1 of 8</h2><p><b>“Tell me about your experience and how you keep safety a priority.”</b></p><textarea id="answer" rows="5" placeholder="Type your answer here..."></textarea><button class="primary" onclick="gradeInterview()">Submit Answer</button></div>
+      <div id="feedback"></div>
+    </section>
+
+    <section id="profile" class="screen">
+      <h1>My Profile</h1><div class="card"><h2>Wandile</h2><p>Job seeker • South Africa</p><div class="progress"><div class="bar"></div></div><p>Profile 72% complete</p></div>
+      <div class="card"><div class="listrow">👤 Personal information</div><div class="listrow">🔔 Notification settings</div><div class="listrow">💳 Premium</div><div class="listrow">❓ Help & support</div></div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <div class="nav active" onclick="show('home',this)"><b>⌂</b>Home</div>
+    <div class="nav" onclick="show('jobs',this)"><b>⌕</b>Jobs</div>
+    <div class="nav" onclick="show('applications',this)"><b>✓</b>Applications</div>
+    <div class="nav" onclick="show('skills',this)"><b>◇</b>Skills</div>
+    <div class="nav" onclick="show('profile',this)"><b>○</b>Profile</div>
+  </nav>
+</div>
+<script>
+function show(id,el){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');if(el){document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));el.classList.add('active')};window.scrollTo(0,0)}
+function showJob(title,company,location,salary,match){document.getElementById('detailTitle').textContent=title;document.getElementById('detailCompany').textContent=company;document.getElementById('detailLocation').textContent='📍 '+location+' • Full-time';document.getElementById('detailSalary').textContent=salary+' / month';document.getElementById('detailMatch').textContent=match+' match';show('details')}
+function applyJob(){alert('Prototype: application saved! In the full app this would submit the application and add it to My Applications.');show('applications')}
+function buildCV(){let n=document.getElementById('cvName').value||'Your Name',r=document.getElementById('cvRole').value||'Professional',e=document.getElementById('cvExp').value||'Experienced and reliable professional.',s=document.getElementById('cvSkills').value||'Communication, teamwork, safety';document.getElementById('cvResult').innerHTML='<div class="card"><h2>'+n+'</h2><div class="muted">'+r+'</div><hr><b>Professional Summary</b><p>'+e+'</p><b>Skills</b><p>'+s+'</p><button class="secondary" onclick="alert(\'AI improvement feature is ready for the next build.\')">✨ Improve CV with AI</button></div>'}
+function gradeInterview(){let a=document.getElementById('answer').value.trim();let score=a.length>120?88:a.length>60?78:64;document.getElementById('feedback').innerHTML='<div class="card"><div class="score">'+score+'/100</div><h2>Interview feedback</h2><p>Good start. Your answer shows awareness of the role.</p><span class="pill">✓ Relevant</span><span class="pill">✓ Clear</span><p><b>Improve:</b> Add a specific example from your experience and explain what you did to keep people, equipment or cargo safe.</p><button class="primary" onclick="document.getElementById(\'answer\').value=\'\'">Next Question</button></div>'}
+function searchJobs(q){q=q.toLowerCase();document.querySelectorAll('#jobList .job').forEach(j=>j.style.display=j.innerText.toLowerCase().includes(q)?'block':'none');if(document.getElementById('jobs').classList.contains('active'))return}
+</script>
+</body>
+</html>
